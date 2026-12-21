@@ -126,7 +126,7 @@ export default function ComingSoon() {
         </div>
 
         <h1 className={`${styles.title} ${styles.reveal} ${styles.d3}`}>
-          Hoyin Gold Planet
+          Hoyingold Planet
           <span className={styles.accent}>Coming Soon</span>
         </h1>
 

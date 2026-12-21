@@ -17,9 +17,9 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Hoyin Gold Planet — Coming Soon",
+  title: "Hoyingold Planet — Coming Soon",
   description:
-    "A new golden era is rising. Where timeless gold meets the living brilliance of emerald — Hoyin Gold Planet, coming soon.",
+    "A new golden era is rising. Where timeless gold meets the living brilliance of emerald —  Planet, coming soon.",
 };
 
 export const viewport: Viewport = {
