@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hoyin Gold Planet — Coming Soon</title>
+<meta name="description" content="A new golden era is rising. Hoyin Gold Planet — coming soon." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --emerald-950: #02160f;
+    --emerald-900: #04251a;
+    --emerald-800: #064a36;
+    --emerald: #0b6b4f;
+    --emerald-bright: #14b88a;
+    --emerald-glow: #2ee6a8;
+    --gold: #d4af37;
+    --gold-light: #f7e6a3;
+    --gold-deep: #a8801f;
+    --gold-glow: #ffd97a;
+    --ink: #eef6f1;
+    --muted: #9fc2b3;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'Outfit', system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--emerald-950);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Layered background ---------- */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+      radial-gradient(120% 90% at 50% -10%, #0d3b2b 0%, #062018 45%, #02100b 100%);
+  }
+
+  /* subtle woven texture */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(212,175,55,0.35) 0 1px, transparent 1px 6px),
+      repeating-linear-gradient(-45deg, rgba(46,230,168,0.25) 0 1px, transparent 1px 6px);
+    mix-blend-mode: overlay;
+  }
+
+  /* glowing gold + emerald aurora orbs */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  .orb.gold {
+    width: 46vw; height: 46vw;
+    top: -12vw; right: -8vw;
+    background: radial-gradient(circle at 40% 40%, var(--gold-glow), rgba(212,175,55,0.15) 55%, transparent 70%);
+    animation: drift1 22s ease-in-out infinite alternate;
+  }
+  .orb.emerald {
+    width: 52vw; height: 52vw;
+    bottom: -18vw; left: -12vw;
+    background: radial-gradient(circle at 50% 50%, var(--emerald-glow), rgba(11,107,79,0.18) 55%, transparent 72%);
+    animation: drift2 26s ease-in-out infinite alternate;
+  }
+  @keyframes drift1 { from { transform: translate(0,0) scale(1); } to { transform: translate(-6vw, 7vh) scale(1.12); } }
+  @keyframes drift2 { from { transform: translate(0,0) scale(1.05); } to { transform: translate(7vw, -6vh) scale(1); } }
+
+  /* floating dust particles */
+  .particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .particle {
+    position: absolute;
+    bottom: -12px;
+    border-radius: 50%;
+    background: var(--gold-glow);
+    box-shadow: 0 0 8px 2px rgba(255,217,122,0.6);
+    opacity: 0;
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) scale(0.6); opacity: 0; }
+    12%  { opacity: 0.9; }
+    85%  { opacity: 0.7; }
+    100% { transform: translateY(-108vh) scale(1); opacity: 0; }
+  }
+
+  /* ---------- Layout ---------- */
+  .stage {
+    position: relative;
+    width: 100%;
+    max-width: 1080px;
+    padding: 6vh 28px;
+    text-align: center;
+    z-index: 1;
+  }
+
+  /* rising gold planet motif */
+  .planet-wrap {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 34px;
+    display: grid;
+    place-items: center;
+  }
+  .planet {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 30%, #fff3c4 0%, #f7d777 22%, #d4af37 52%, #8a6516 88%, #5c420c 100%);
+    box-shadow:
+      inset -14px -18px 34px rgba(60,42,6,0.85),
+      inset 10px 10px 26px rgba(255,246,205,0.5),
+      0 0 40px rgba(212,175,55,0.55),
+      0 0 110px rgba(46,230,168,0.28);
+    animation: floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50%     { transform: translateY(-14px) rotate(3deg); }
+  }
+  .ring {
+    position: absolute;
+    width: 196px; height: 196px;
+    border-radius: 50%;
+    border: 1.5px solid transparent;
+    border-top-color: var(--emerald-glow);
+    border-right-color: rgba(212,175,55,0.65);
+    filter: drop-shadow(0 0 8px rgba(46,230,168,0.6));
+    animation: spin 9s linear infinite;
+  }
+  .ring.two {
+    width: 168px; height: 168px;
+    border-top-color: transparent;
+    border-left-color: rgba(255,217,122,0.7);
+    border-bottom-color: rgba(46,230,168,0.5);
+    animation-duration: 14s;
+    animation-direction: reverse;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* eyebrow badge */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    border-radius: 100px;
+    border: 1px solid rgba(212,175,55,0.4);
+    background: linear-gradient(180deg, rgba(212,175,55,0.14), rgba(212,175,55,0.03));
+    backdrop-filter: blur(6px);
+    font-size: 0.72rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 26px;
+    box-shadow: 0 0 24px rgba(212,175,55,0.14);
+  }
+  .eyebrow .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--emerald-glow);
+    box-shadow: 0 0 10px 2px var(--emerald-glow);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(2.9rem, 9vw, 6.6rem);
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    background: linear-gradient(100deg, var(--gold-deep) 0%, var(--gold-light) 30%, #fffbe8 46%, var(--gold-light) 60%, var(--gold-deep) 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+    text-shadow: 0 0 46px rgba(212,175,55,0.18);
+  }
+  @keyframes shimmer { to { background-position: 220% center; } }
+
+  h1 .accent {
+    display: block;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.3rem, 3.6vw, 2.3rem);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--emerald-glow);
+    background: none;
+    -webkit-text-fill-color: var(--emerald-glow);
+    margin-top: 14px;
+    text-shadow: 0 0 30px rgba(46,230,168,0.5);
+  }
+
+  .lede {
+    max-width: 620px;
+    margin: 30px auto 0;
+    font-weight: 300;
+    font-size: clamp(1rem, 2.2vw, 1.18rem);
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  /* divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 46px auto 40px;
+    max-width: 420px;
+  }
+  .divider .line {
+    flex: 1; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(212,175,55,0.6), transparent);
+  }
+  .divider .gem { color: var(--gold); font-size: 0.85rem; filter: drop-shadow(0 0 8px rgba(212,175,55,0.7)); }
+
+  /* ---------- Countdown ---------- */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: clamp(10px, 2.4vw, 22px);
+    flex-wrap: wrap;
+    margin-bottom: 46px;
+  }
+  .unit {
+    min-width: clamp(74px, 19vw, 116px);
+    padding: 22px 10px 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(212,175,55,0.22);
+    background: linear-gradient(160deg, rgba(46,230,168,0.09), rgba(4,37,26,0.55));
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 18px 40px -20px rgba(0,0,0,0.8);
+    position: relative;
+    overflow: hidden;
+  }
+  .unit::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(212,175,55,0.16), transparent 45%);
+    opacity: 0.7;
+  }
+  .unit .num {
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(2.1rem, 6vw, 3.3rem);
+    line-height: 1;
+    color: var(--gold-light);
+    text-shadow: 0 0 26px rgba(212,175,55,0.45);
+    font-variant-numeric: tabular-nums;
+  }
+  .unit .lbl {
+    position: relative;
+    margin-top: 10px;
+    font-size: 0.62rem;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--emerald-glow);
+    opacity: 0.85;
+  }
+
+  /* ---------- Subscribe ---------- */
+  .subscribe {
+    max-width: 540px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    padding: 8px;
+    border-radius: 100px;
+    border: 1px solid rgba(46,230,168,0.28);
+    background: linear-gradient(180deg, rgba(4,37,26,0.7), rgba(2,16,11,0.7));
+    backdrop-filter: blur(14px);
+    box-shadow: 0 24px 60px -30px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.05);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .subscribe:focus-within {
+    border-color: rgba(212,175,55,0.6);
+    box-shadow: 0 24px 60px -30px rgba(0,0,0,0.9), 0 0 0 4px rgba(212,175,55,0.12);
+  }
+  .subscribe input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 300;
+    padding: 0 20px;
+    min-width: 0;
+  }
+  .subscribe input::placeholder { color: rgba(159,194,179,0.65); }
+
+  .btn {
+    cursor: pointer;
+    border: none;
+    border-radius: 100px;
+    padding: 15px 30px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 0.86rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #05301f;
+    background: linear-gradient(120deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+    box-shadow: 0 10px 28px -10px rgba(212,175,55,0.8), inset 0 1px 0 rgba(255,255,255,0.6);
+    transition: transform 0.25s, box-shadow 0.25s, filter 0.25s;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px -10px rgba(212,175,55,0.9), inset 0 1px 0 rgba(255,255,255,0.7);
+    filter: brightness(1.06);
+  }
+  .btn:active { transform: translateY(0); }
+
+  .note {
+    margin-top: 20px;
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--muted);
+    opacity: 0.75;
+    min-height: 1.2em;
+    transition: color 0.3s;
+  }
+  .note.ok { color: var(--emerald-glow); opacity: 1; }
+  .note.err { color: #ff9a8a; opacity: 1; }
+
+  /* ---------- reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); animation: reveal 1s cubic-bezier(0.2,0.7,0.2,1) forwards; }
+  .d1 { animation-delay: 0.15s; }
+  .d2 { animation-delay: 0.3s; }
+  .d3 { animation-delay: 0.45s; }
+  .d4 { animation-delay: 0.6s; }
+  .d5 { animation-delay: 0.75s; }
+  @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+
+  footer {
+    margin-top: 54px;
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(159,194,179,0.55);
+  }
+
+  @media (max-width: 560px) {
+    .subscribe { flex-direction: column; border-radius: 22px; }
+    .subscribe input { padding: 16px 18px; text-align: center; }
+    .btn { width: 100%; padding: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="grain"></div>
+  <div class="orb gold"></div>
+  <div class="orb emerald"></div>
+  <div class="particles" id="particles"></div>
+
+  <main class="stage">
+    <div class="planet-wrap reveal d1">
+      <div class="ring"></div>
+      <div class="ring two"></div>
+      <div class="planet"></div>
+    </div>
+
+    <div class="eyebrow reveal d2">
+      <span class="dot"></span>
+      A New Golden Era Is Rising
+    </div>
+
+    <h1 class="reveal d3">
+      Hoyin Gold Planet
+      <span class="accent">Coming Soon</span>
+    </h1>
+
+    <p class="lede reveal d4">
+      We are crafting a world where timeless gold meets the living brilliance of emerald —
+      a destination for refined value, quiet luxury, and lasting fortune.
+    </p>
+
+    <div class="divider reveal d4">
+      <span class="line"></span>
+      <span class="gem">&#9670;</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="countdown reveal d4" id="countdown">
+      <div class="unit"><div class="num" id="d">00</div><div class="lbl">Days</div></div>
+      <div class="unit"><div class="num" id="h">00</div><div class="lbl">Hours</div></div>
+      <div class="unit"><div class="num" id="m">00</div><div class="lbl">Minutes</div></div>
+      <div class="unit"><div class="num" id="s">00</div><div class="lbl">Seconds</div></div>
+    </div>
+
+    <form class="subscribe reveal d5" id="form" novalidate>
+      <input type="email" id="email" placeholder="Enter your email for early access" aria-label="Email address" autocomplete="email" />
+      <button type="submit" class="btn">Notify Me</button>
+    </form>
+    <p class="note reveal d5" id="note">Be the first to step onto the golden planet.</p>
+
+    <footer class="reveal d5">&#9670; Est. MMXXVI &#9670;</footer>
+  </main>
+
+<script>
+  /* Countdown — 90 days from first visit, persisted so it feels live */
+  (function () {
+    var KEY = 'hgp_launch';
+    var target = parseInt(localStorage.getItem(KEY), 10);
+    if (!target || isNaN(target) || target < Date.now()) {
+      target = Date.now() + 90 * 24 * 60 * 60 * 1000;
+      localStorage.setItem(KEY, target);
+    }
+    var el = { d: document.getElementById('d'), h: document.getElementById('h'), m: document.getElementById('m'), s: document.getElementById('s') };
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    function tick() {
+      var diff = Math.max(0, target - Date.now());
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff / 3600000) % 24;
+      var m = Math.floor(diff / 60000) % 60;
+      var s = Math.floor(diff / 1000) % 60;
+      el.d.textContent = pad(d); el.h.textContent = pad(h);
+      el.m.textContent = pad(m); el.s.textContent = pad(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  /* Floating gold particles */
+  (function () {
+    var wrap = document.getElementById('particles');
+    var count = 26;
+    for (var i = 0; i < count; i++) {
+      var p = document.createElement('span');
+      p.className = 'particle';
+      var size = Math.random() * 3 + 1.5;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (Math.random() * 12 + 9) + 's';
+      p.style.animationDelay = (Math.random() * 12) + 's';
+      if (Math.random() > 0.6) {
+        p.style.background = '#2ee6a8';
+        p.style.boxShadow = '0 0 8px 2px rgba(46,230,168,0.6)';
+      }
+      wrap.appendChild(p);
+    }
+  })();
+
+  /* Subscribe */
+  (function () {
+    var form = document.getElementById('form');
+    var email = document.getElementById('email');
+    var note = document.getElementById('note');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = email.value.trim();
+      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!valid) {
+        note.textContent = 'Please enter a valid email address.';
+        note.className = 'note err';
+        email.focus();
+        return;
+      }
+      note.textContent = 'Welcome aboard \u2014 you\u2019re on the golden list.';
+      note.className = 'note ok';
+      email.value = '';
+      email.blur();
+    });
+  })();
+</script>
+</body>
+</html>
